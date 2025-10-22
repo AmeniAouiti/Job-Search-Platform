@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'job-search-backend'
+    static_configs:
+      - targets: ['job-search-backend:8080']
+
+  - job_name: 'job-search-frontend'
+    static_configs:
+      - targets: ['job-search-frontend:80']
+
+  - job_name: 'job-search-admin'
+    static_configs:
+      - targets: ['job-search-admin:80'] 

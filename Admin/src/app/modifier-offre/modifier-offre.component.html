@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ajouter Offre</title>
+
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <app-menu></app-menu>
+
+      <div class="main">
+        <app-header></app-header>
+
+        <main class="content">
+          <div class="container-fluid p-0">
+            <h1 class="h3 mb-3">ADD OFFRE</h1>
+
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-body">
+                    <div *ngIf="loading" class="loading-spinner">
+                      Ajout en cours, veuillez patienter...
+                    </div>
+                    
+                    <div *ngIf="!loading">
+                    <form
+                      (ngSubmit)="updateOffre()"
+                      [formGroup]="OffreForm"
+                      id="add-admin-form"
+                    >
+                      <div class="mb-3">
+                        <label class="form-label">Id</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="id"
+                          formControlName="id"
+                        />
+                      </div> 
+                      <div class="mb-3">
+                        <label class="form-label">Nom</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="nom"
+                          formControlName="nom"
+                        />
+                        <div *ngIf="nom.invalid && (nom.dirty || nom.touched)" class="text-danger">
+                          Nom is required.
+                        </div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label">Adresse</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="adress"
+                          formControlName="adresse"
+                        />
+                        <div *ngIf="adresse.invalid && (adresse.dirty || adresse.touched)" class="text-danger">
+                          Adresse is required.
+                        </div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input
+                          type="email"
+                          class="form-control"
+                          placeholder="Enter email"
+                          formControlName="email"
+                        />
+                        <div *ngIf="email.invalid && (email.dirty || email.touched)" class="text-danger">
+                          Email is required.
+                        </div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label">Image</label>
+                        <input
+                          type="file"
+                          class="form-control"
+                          placeholder="Enter file"
+                          formControlName="image"
+                          (change)="onSelectFile($event)"
+                        >
+                        <div *ngIf="image.invalid && (image.dirty || image.touched)" class="text-danger">
+                          Image is required.
+                        </div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="description"
+                          formControlName="description"
+                        />
+                        <div *ngIf="description.invalid && (description.dirty || description.touched)" class="text-danger">
+                          Description is required.
+                        </div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label">Genre</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="genre"
+                          formControlName="genre"
+                        />
+                        <div *ngIf="genre.invalid && (genre.dirty || genre.touched)" class="text-danger">
+                          Genre is required.
+                        </div>
+                      </div>
+
+                      <div class="mb-3">
+                        <label class="form-label">Experience</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="experience"
+                          formControlName="experience"
+                        />
+                        <div *ngIf="experience.invalid && (experience.dirty || experience.touched)" class="text-danger">
+                          Experience is required.
+                        </div>
+                      </div>
+                      <button type="submit" [disabled]="OffreForm.invalid || loading" class="btn btn-primary">
+                        Submit
+                      </button>
+                    </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+        <app-footer></app-footer>
+      </div>
+    </div>
+  </body>
+</html>

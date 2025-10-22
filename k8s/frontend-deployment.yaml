@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: job-search-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: job-search-frontend
+  template:
+    metadata:
+      labels:
+        app: job-search-frontend
+    spec:
+      containers:
+      - name: job-search-frontend
+        image: your-docker-registry/job-search-frontend:latest
+        ports:
+        - containerPort: 80 

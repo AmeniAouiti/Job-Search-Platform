@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>EmploiNova- Job Board HTML Template</title>
+	
+</head>
+
+<body>
+	<div id="preloader">
+		<div class="preloader"><span></span><span></span></div>
+	</div>
+	<div id="main-wrapper">
+		<!-- End Navigation -->
+		<div class="clearfix"></div>
+
+		<!-- ============================ Page Title ================================== -->
+		<section class="bg-cover position-relative" style="background:url(assets/img/bg-title.jpg)no-repeat;" data-overlay="5">
+			<div class="container">
+				<div class="row align-items-center justify-content-center">
+					<div class="col-xl-7 col-lg-9 col-md-12">
+
+						<div class="fpc-capstion text-center my-4">
+							<div class="fpc-captions">
+								<h1 class="xl-heading text-light">Mes postulations</h1>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- ============================ Booking Title ================================== -->
+
+
+		<!-- ============================ Form Section ================================== -->
+		<section class="gray-simple">
+			<div class="container">
+                <table class="table" *ngIf="listepostulation.length>0" style="text-align: center;">
+                    <thead>
+                        <tr>
+            
+                            <th scope="col">Nom du candidat</th>
+                            <th scope="col">Société </th>
+                            <th scope="col">Titre </th>
+                           
+                            <th  scope="col">adresse</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let postulation of listepostulation">
+                            <th scope="row">
+                                <div class="alert alert-light" role="alert">
+                                    {{postulation?.candidat?.nom}}  {{postulation?.candidat?.prenom}}
+                                </div>
+                            </th>
+                            <td>
+                               
+                                <div class="alert alert-light" role="alert">
+                                    {{postulation?.offre?.societe}}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="alert alert-light" role="alert">
+                                    {{postulation?.offre?.titre}}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="alert alert-light" role="alert">
+                                    {{postulation?.offre?.adresse }}
+                                </div>
+                            </td>
+                           
+                            
+                         
+                        </tr>
+            
+                    </tbody>
+                </table>
+                <div *ngIf="listepostulation.length===0">
+                    <div class="alert alert-primary" role="alert">
+                        Pas des Postulation!
+                    </div>
+                </div>
+
+
+			</div>
+		</section>
+
+		<!-- ============================ Footer End ================================== -->
+	</div>
+</body>
+</html>

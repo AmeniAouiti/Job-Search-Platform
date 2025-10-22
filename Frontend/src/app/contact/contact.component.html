@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact</title>
+  </head>
+  <body>
+    <div class="site-wrap">
+      <div class="site-mobile-menu site-navbar-target">
+        <div class="site-mobile-menu-header">
+          <div class="site-mobile-menu-close mt-3">
+            <span class="icon-close2 js-menu-toggle"></span>
+          </div>
+        </div>
+        <div class="site-mobile-menu-body"></div>
+      </div>
+      <!-- .site-mobile-menu -->
+
+      <!-- HOME -->
+      <section
+        class="section-hero overlay inner-page bg-image"
+        style="background-image: url('../../assets/images/hero_1.jpg')"
+        id="home-section"
+      >
+        <div class="container">
+          <div class="row">
+            <div class="col-md-7">
+              <h1 class="text-white font-weight-bold">Contact Us</h1>
+              <div class="custom-breadcrumbs">
+                <a href="#">Home</a> <span class="mx-2 slash">/</span>
+                <span class="text-white"><strong>Contact Us</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="site-section" id="next-section">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+              <form (ngSubmit)="addNewContact()" [formGroup]="ContactForm" >
+                <div class="row form-group">
+                  <div class="col-md-12 mb-3 mb-md-0">
+                    <label class="text-black" for="fname">Nom</label>
+                    <input type="text" id="fname" class="form-control" formControlName="nom"/>
+                  </div>
+                </div>
+
+                <div class="row form-group">
+                  <div class="col-md-12">
+                    <label class="text-black" for="email">Email</label>
+                    <input type="email" id="email" class="form-control" formControlName="email"/>
+                  </div>
+                </div>
+
+                <div class="row form-group">
+                  <div class="col-md-12">
+                    <label class="text-black" for="subject">Sujet</label>
+                    <input type="subject" id="subject" class="form-control" formControlName="sujet"/>
+                  </div>
+                </div>
+
+                <div class="row form-group">
+                  <div class="col-md-12">
+                    <label class="text-black" for="message">Message</label>
+                    <textarea
+                      name="message"
+                      id="message"
+                      cols="30"
+                      rows="7"
+                      class="form-control"
+                      placeholder="Write your notes or questions here..."
+                      formControlName="message"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="row form-group">
+                  <div class="col-md-12">
+                    <input
+                      type="submit"
+                      value="Send Message"
+                      class="btn btn-primary btn-md text-white"
+                    />
+                  </div>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </body>
+</html>

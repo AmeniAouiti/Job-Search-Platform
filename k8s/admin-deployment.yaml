@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: job-search-admin
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: job-search-admin
+  template:
+    metadata:
+      labels:
+        app: job-search-admin
+    spec:
+      containers:
+      - name: job-search-admin
+        image: your-docker-registry/job-search-admin:latest
+        ports:
+        - containerPort: 80 

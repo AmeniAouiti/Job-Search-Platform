@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: job-search-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: job-search-backend
+  template:
+    metadata:
+      labels:
+        app: job-search-backend
+    spec:
+      containers:
+      - name: job-search-backend
+        image: your-docker-registry/job-search-backend:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: "prod"
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: job-search-config
+              key: db_host
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: job-search-secrets
+              key: db_user
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: job-search-secrets
+              key: db_password 
